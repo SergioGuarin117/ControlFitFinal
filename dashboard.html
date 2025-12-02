@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlFit - Inicio</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ControlFit">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <meta name="description" content="Sistema de Gestión para Gimnasios - ControlFit">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Barra de navegación superior */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand h1 {
+            color: #667eea;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .navbar-item {
+            position: relative;
+        }
+
+        .navbar-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .navbar-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .navbar-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .navbar-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .profile-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-section h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h3 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Menú móvil */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 15px 20px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-menu.active {
+                display: flex;
+            }
+
+            .navbar-profile {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .profile-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                padding: 25px;
+            }
+
+            .welcome-section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>ControlFit</h1>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link active" data-section="inicio">
+                        🏠 Inicio
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link" data-section="rutinas">
+                        📋 Rutinas
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link" data-section="herramientas">
+                        🏋️ Herramientas
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link" data-section="ejercicios">
+                        💪 Ejercicios
+                    </a>
+                </li>
+                <li class="navbar-item navbar-profile">
+                    <button class="profile-btn" id="profileBtn">
+                        <div class="profile-icon" id="profileIcon">U</div>
+                        <span id="profileName">Mi Perfil</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <section class="welcome-section">
+            <h2 id="welcomeTitle">¡Bienvenido a ControlFit!</h2>
+            <p>Gestiona tus rutinas, ejercicios y progreso de manera eficiente. Selecciona una opción del menú para comenzar.</p>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card" data-card="rutinas">
+                <div class="card-icon">📋</div>
+                <h3>Rutinas</h3>
+                <p>Crea y gestiona tus rutinas de entrenamiento personalizadas.</p>
+            </div>
+
+            <div class="dashboard-card" data-card="herramientas">
+                <div class="card-icon">🏋️</div>
+                <h3>Herramientas Disponibles</h3>
+                <p>Explora las máquinas y equipamiento disponible en el gimnasio.</p>
+            </div>
+
+            <div class="dashboard-card" data-card="ejercicios">
+                <div class="card-icon">💪</div>
+                <h3>Ejercicios</h3>
+                <p>Descubre ejercicios y aprende la técnica correcta para cada uno.</p>
+            </div>
+
+            <div class="dashboard-card" data-card="perfil">
+                <div class="card-icon">👤</div>
+                <h3>Mi Perfil</h3>
+                <p>Actualiza tus datos personales y revisa tu progreso.</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        // Obtener datos del usuario actual
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        
+        // Actualizar nombre del usuario
+        if (currentUser.nombre) {
+            const firstName = currentUser.nombre.split(' ')[0];
+            document.getElementById('welcomeTitle').textContent = `¡Bienvenido, ${firstName}!`;
+            document.getElementById('profileName').textContent = firstName;
+            document.getElementById('profileIcon').textContent = firstName.charAt(0).toUpperCase();
+        }
+
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+        });
+
+        // Navegación entre secciones
+        const navLinks = document.querySelectorAll('.navbar-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remover clase active de todos
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Agregar clase active al seleccionado
+                link.classList.add('active');
+                
+                const section = link.dataset.section;
+                console.log('Navegando a:', section);
+                
+                // Cerrar menú móvil
+                navbarMenu.classList.remove('active');
+                
+                // Redireccionar según la sección
+                if (section === 'herramientas') {
+                    window.location.href = 'equipment.html';
+                } else if (section === 'ejercicios') {
+                    window.location.href = 'exercises.html';
+                } else if (section === 'rutinas') {
+                    window.location.href = 'routines.html';
+                }
+            });
+        });
+
+        // Cards interactivas
+        const cards = document.querySelectorAll('.dashboard-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const cardType = card.dataset.card;
+                console.log('Card clickeada:', cardType);
+                
+                // Lógica para cada card
+                if (cardType === 'perfil') {
+                    window.location.href = 'profile.html';
+                } else if (cardType === 'herramientas') {
+                    window.location.href = 'equipment.html';
+                } else if (cardType === 'ejercicios') {
+                    window.location.href = 'exercises.html';
+                } else if (cardType === 'rutinas') {
+                    window.location.href = 'routines.html';
+                }
+            });
+        });
+
+        // Botón de perfil
+        document.getElementById('profileBtn').addEventListener('click', () => {
+            console.log('Botón de perfil clickeado');
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+</html>
